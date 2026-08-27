@@ -1,0 +1,81 @@
+### Health
+GET http://localhost:3000/health
+
+### Create Movie
+POST http://localhost:3000/api/movies
+Content-Type: application/json
+
+{
+  "title": "Interstellar",
+  "language": "English",
+  "durationMinutes": 169
+}
+
+### Create Theatre
+POST http://localhost:3000/api/theatres
+Content-Type: application/json
+
+{
+  "name": "City Cinema",
+  "city": "Bilaspur",
+  "address": "Main Road"
+}
+
+### Create Show
+# Replace MOVIE_ID and THEATRE_ID
+POST http://localhost:3000/api/shows
+Content-Type: application/json
+
+{
+  "movie": "MOVIE_ID",
+  "theatre": "THEATRE_ID",
+  "startTime": "2026-09-01T18:30:00.000Z",
+  "price": 250,
+  "rows": ["A", "B", "C"],
+  "seatsPerRow": 10
+}
+
+### Lock seats
+POST http://localhost:3000/api/bookings/lock
+x-user-id: user-101
+Content-Type: application/json
+
+{
+  "showId": "SHOW_ID",
+  "seats": ["A1", "A2"]
+}
+
+### Create pending booking
+POST http://localhost:3000/api/bookings
+x-user-id: user-101
+Content-Type: application/json
+
+{
+  "showId": "SHOW_ID",
+  "seats": ["A1", "A2"]
+}
+
+### Successful payment
+POST http://localhost:3000/api/bookings/BOOKING_ID/payment
+x-user-id: user-101
+Content-Type: application/json
+
+{
+  "success": true
+}
+
+### Failed payment
+POST http://localhost:3000/api/bookings/BOOKING_ID/payment
+x-user-id: user-101
+Content-Type: application/json
+
+{
+  "success": false
+}
+
+### Get booking
+GET http://localhost:3000/api/bookings/BOOKING_ID
+x-user-id: user-101
+
+### Get show
+GET http://localhost:3000/api/shows/SHOW_ID
